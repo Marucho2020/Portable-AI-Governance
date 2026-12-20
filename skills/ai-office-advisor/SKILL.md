@@ -39,7 +39,7 @@ Independent, reusable **AI Advisor / Project Manager ("Office Brain")** skill fo
   - `AI_BRIDGE/INDEX.md` (template: [`templates/AI_BRIDGE_INDEX.template.md`](./templates/AI_BRIDGE_INDEX.template.md))
   - `AI_BRIDGE/to_field/` (template: [`templates/AI_BRIDGE_BRIEF.template.md`](./templates/AI_BRIDGE_BRIEF.template.md))
   - `AI_BRIDGE/from_field/` (template: [`templates/AI_BRIDGE_MEMO.template.md`](./templates/AI_BRIDGE_MEMO.template.md))
-  - `AI_BRIDGE/test_reports/` (real runtime test results from the human owner or QA)
+  - `AI_BRIDGE/test_reports/` (real runtime test results; template: [`templates/TEST_REPORT.template.md`](./templates/TEST_REPORT.template.md))
 
 ### 1.4 Expected Outputs
 - `brief`: A concise, lock-checked `AI_BRIDGE/to_field/REQ-XXXX_<slug>.md` + updated `AI_BRIDGE/INDEX.md`.

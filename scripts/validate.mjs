@@ -21,9 +21,19 @@ const SECRET_PATTERNS = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
 ];
 
+const FORBIDDEN_KEYWORDS = [
+  /\bMuMobile\b/i,
+  /\bTakumi\b/i,
+  /\bGameServer\b/i,
+  /\b5\.Main\b/i,
+  /iOS Parity/i,
+  /Manager\/portable-ai-governance/i,
+  /_drafts_to_sanitize/i,
+];
+
 function walk(dir, results = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'dist') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, results);
     else results.push(full);
@@ -44,12 +54,31 @@ const requiredRootFiles = [
   'INVOCATION_GUIDE.md',
   'VALIDATION_REPORT.md',
   'rules/OPERATIONAL_GOVERNANCE_RULES.md',
+  'scripts/install.sh',
+  'scripts/install.ps1',
+  '.github/PULL_REQUEST_TEMPLATE.md',
+  '.github/workflows/validate-skills.yml',
 ];
 
 for (const rel of requiredRootFiles) {
   const full = path.join(ROOT, rel);
   if (!fs.existsSync(full) || fs.statSync(full).size < 50) {
     errors.push(`Missing or empty required file: ${rel}`);
+  }
+}
+
+// 1b. Validate CI workflow basic structure
+const ciWorkflowPath = path.join(ROOT, '.github', 'workflows', 'validate-skills.yml');
+let ciWorkflowValid = false;
+if (fs.existsSync(ciWorkflowPath)) {
+  const yml = fs.readFileSync(ciWorkflowPath, 'utf8');
+  ciWorkflowValid =
+    /^name:/m.test(yml) &&
+    /^on:/m.test(yml) &&
+    /^jobs:/m.test(yml) &&
+    /node scripts\/validate\.mjs/.test(yml);
+  if (!ciWorkflowValid) {
+    errors.push('Invalid CI workflow in .github/workflows/validate-skills.yml');
   }
 }
 
@@ -97,16 +126,28 @@ if (!fs.existsSync(skillsDir)) {
   }
 }
 
-// 3. Validate all Markdown relative links and scan all text files for secret patterns
+// 3. Validate all Markdown relative links, secret patterns, and legacy keyword leaks
 const allFiles = walk(ROOT);
+let forbiddenHits = 0;
+let secretHits = 0;
+
 for (const file of allFiles) {
   const rel = path.relative(ROOT, file);
+  // Skip binary/non-text assets if any
+  if (/\.(png|jpg|jpeg|gif|webp|ico|woff2?|ttf|eot|pdf)$/i.test(file)) continue;
   const content = fs.readFileSync(file, 'utf8');
 
   if (rel !== path.join('scripts', 'validate.mjs')) {
     for (const pattern of SECRET_PATTERNS) {
       if (pattern.test(content)) {
+        secretHits++;
         errors.push(`Possible secret detected in ${rel}`);
+      }
+    }
+    for (const pattern of FORBIDDEN_KEYWORDS) {
+      if (pattern.test(content)) {
+        forbiddenHits++;
+        errors.push(`Forbidden legacy keyword (${pattern.source}) detected in ${rel}`);
       }
     }
   }
@@ -136,6 +177,9 @@ console.log(
       skillsChecked,
       mdFilesChecked,
       linksChecked,
+      forbiddenHits,
+      secretHits,
+      ciWorkflowValid,
       errorCount: errors.length,
       errors,
     },

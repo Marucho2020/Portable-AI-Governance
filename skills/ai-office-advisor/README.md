@@ -15,7 +15,8 @@ ai-office-advisor/
     ├── ROADMAP_AND_RISKS.template.md          # Release gates, RAID log & append-only FAILED lessons
     ├── AI_BRIDGE_INDEX.template.md            # Two-way request/memo tracker
     ├── AI_BRIDGE_BRIEF.template.md            # Office → Field concise task brief (to_field/)
-    └── AI_BRIDGE_MEMO.template.md             # Field → Office factual code report (from_field/)
+    ├── AI_BRIDGE_MEMO.template.md             # Field → Office factual code report (from_field/)
+    └── TEST_REPORT.template.md                # Runtime test evidence template (test_reports/)
 ```
 
 ## Sub-Commands

@@ -71,6 +71,9 @@ Supporting governance files:
 
 # Or install into .claude/ (Claude Code)
 .\scripts\install.ps1 -Target claude -Dest "C:\path\to\your-project"
+
+# Or install into .cursor/ (Cursor)
+.\scripts\install.ps1 -Target cursor -Dest "C:\path\to\your-project"
 ```
 
 **macOS / Linux (Bash):**
@@ -80,10 +83,13 @@ Supporting governance files:
 
 # Or install into .claude/
 ./scripts/install.sh --target=claude --dest=/path/to/your-project
+
+# Or install into .cursor/
+./scripts/install.sh --target=cursor --dest=/path/to/your-project
 ```
 
 ### Option B — Manual Copy (Any Platform)
-1. Copy `AI_PROJECT_GOVERNANCE.md`, `INVOCATION_GUIDE.md`, `rules/OPERATIONAL_GOVERNANCE_RULES.md`, and `skills/*` into your project's `.agents/` (or `.claude/`) directory while preserving the relative structure so all internal links stay valid.
+1. Copy `AI_PROJECT_GOVERNANCE.md`, `INVOCATION_GUIDE.md`, `rules/OPERATIONAL_GOVERNANCE_RULES.md`, and `skills/*` into your project's `.agents/`, `.claude/`, or `.cursor/` directory while preserving the relative structure so all internal links stay valid.
 2. On Web Chat / AI Studio (no custom slash-command auto-discovery), simply invoke any skill using the natural-language phrasing in [`INVOCATION_GUIDE.md`](./INVOCATION_GUIDE.md) with the path to its `SKILL.md`.
 
 ---
@@ -115,7 +121,7 @@ Supporting governance files:
 └── skills/
     ├── project-context-transfer/              # Skill 01 (SKILL.md + README + 2 templates)
     ├── ai-team-registry/                      # Skill 02 (SKILL.md + README + 3 templates)
-    └── ai-office-advisor/                     # Skill 03 (SKILL.md + README + 6 templates)
+    └── ai-office-advisor/                     # Skill 03 (SKILL.md + README + 7 templates)
 ```
 
 ---
@@ -131,7 +137,8 @@ node scripts/validate.mjs
 It automatically checks:
 - All `skills/*/SKILL.md` files have valid YAML frontmatter (`name` matches folder name, non-empty `description`).
 - Every relative Markdown link across the entire repository resolves to an existing file.
-- Zero leaked credentials/tokens/private keys.
+- Zero leaked credentials/tokens/private keys and zero forbidden legacy project keywords.
+- `.github/workflows/validate-skills.yml` exists and has valid required CI fields.
 
 ---
 

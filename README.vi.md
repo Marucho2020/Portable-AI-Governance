@@ -71,6 +71,9 @@ Tài liệu quản trị đi kèm:
 
 # Hoặc cài vào .claude/ (Claude Code)
 .\scripts\install.ps1 -Target claude -Dest "C:\duong-dan\toi\du-an-cua-ban"
+
+# Hoặc cài vào .cursor/ (Cursor)
+.\scripts\install.ps1 -Target cursor -Dest "C:\duong-dan\toi\du-an-cua-ban"
 ```
 
 **macOS / Linux (Bash):**
@@ -80,10 +83,13 @@ Tài liệu quản trị đi kèm:
 
 # Hoặc cài vào .claude/
 ./scripts/install.sh --target=claude --dest=/duong-dan/toi/du-an-cua-ban
+
+# Hoặc cài vào .cursor/
+./scripts/install.sh --target=cursor --dest=/duong-dan/toi/du-an-cua-ban
 ```
 
 ### Cách 2 — Copy Thủ Công (Mọi Nền Tảng)
-1. Copy `AI_PROJECT_GOVERNANCE.md`, `INVOCATION_GUIDE.md`, `rules/OPERATIONAL_GOVERNANCE_RULES.md` và `skills/*` vào thư mục `.agents/` (hoặc `.claude/`) của dự án đích, giữ đúng cấu trúc tương đối để mọi liên kết nội bộ đều hợp lệ.
+1. Copy `AI_PROJECT_GOVERNANCE.md`, `INVOCATION_GUIDE.md`, `rules/OPERATIONAL_GOVERNANCE_RULES.md` và `skills/*` vào thư mục `.agents/`, `.claude/` hoặc `.cursor/` của dự án đích, giữ đúng cấu trúc tương đối để mọi liên kết nội bộ đều hợp lệ.
 2. Trên AI Web / AI Studio (không tự nhận diện slash command), gọi trực tiếp bằng câu lệnh ngôn ngữ tự nhiên trong [`INVOCATION_GUIDE.md`](./INVOCATION_GUIDE.md) kèm đường dẫn tới `SKILL.md`.
 
 ---
@@ -99,7 +105,8 @@ node scripts/validate.mjs
 Script tự động kiểm tra:
 - Toàn bộ `skills/*/SKILL.md` có YAML frontmatter chuẩn (`name` khớp tên thư mục, có `description`).
 - 100% liên kết tương đối Markdown trong kho trỏ tới file tồn tại (0 broken links).
-- Không có chuỗi mật khẩu, API key, token hay private key bị lộ.
+- Không có chuỗi mật khẩu, API key, token, private key hay từ khóa dự án cũ bị sót.
+- File `.github/workflows/validate-skills.yml` hợp lệ.
 
 ---
 

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $false)]
-    [ValidateSet("agents", "claude")]
+    [ValidateSet("agents", "claude", "cursor")]
     [string]$Target = "agents",
 
     [Parameter(Mandatory = $true)]
@@ -15,7 +15,11 @@ if (-not $DestResolved) {
     throw "Destination project directory does not exist: $Dest"
 }
 
-$SubDir = if ($Target -eq "claude") { ".claude" } else { ".agents" }
+$SubDir = switch ($Target) {
+    "claude" { ".claude" }
+    "cursor" { ".cursor" }
+    default  { ".agents" }
+}
 $TargetRoot = Join-Path $DestResolved $SubDir
 $RulesDir = Join-Path $TargetRoot "rules"
 $SkillsDir = Join-Path $TargetRoot "skills"

@@ -9,7 +9,7 @@ for arg in "$@"; do
     --target=*) TARGET="${arg#*=}" ;;
     --dest=*) DEST="${arg#*=}" ;;
     -h|--help)
-      echo "Usage: ./scripts/install.sh --target=agents|claude --dest=/path/to/project"
+      echo "Usage: ./scripts/install.sh --target=agents|claude|cursor --dest=/path/to/project"
       exit 0
       ;;
     *)
@@ -27,8 +27,9 @@ fi
 case "$TARGET" in
   agents) SUBDIR=".agents" ;;
   claude) SUBDIR=".claude" ;;
+  cursor) SUBDIR=".cursor" ;;
   *)
-    echo "Error: --target must be 'agents' or 'claude'." >&2
+    echo "Error: --target must be 'agents', 'claude', or 'cursor'." >&2
     exit 1
     ;;
 esac
